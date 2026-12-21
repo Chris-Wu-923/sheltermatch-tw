@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelterMatch TW｜收容犬貓媒合工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#142f2a;font:16px/1.5 "Microsoft JhengHei",sans-serif;--g:#075549;--r:#a52b24;--line:#d6ded7}
+button,input{font:inherit;color:inherit;accent-color:var(--g);cursor:pointer}
+button{font-weight:bold;border:1px solid #91aba2;background:white;padding:8px 12px;border-radius:7px}
+button:hover{background:#e8f3ef}button[aria-pressed=true],button.primary{background:var(--g);color:white;border-color:var(--g)}
+:focus-visible{outline:3px solid #e2882a;outline-offset:2px}
+header{background:#073e36;color:white}header div,main{width:min(1400px,96%);margin:auto}
+header div,nav,.pair,.stats,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header div{padding:15px 0}h1{font:700 28px Georgia,serif;margin:0}h1 span{font:600 17px "Microsoft JhengHei";margin-left:18px}
+header b{color:#ffdd96;font-size:15px}nav{margin:16px 0}nav div{display:flex;gap:8px}nav span{font-size:15px}
+main{padding-bottom:12px}.grid{display:grid;grid-template-columns:26fr 32fr 42fr;gap:14px;align-items:stretch}
+section,aside{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:17px;margin-bottom:6px}
+.small,small,footer{font-size:14px;color:#395451}.pair strong{color:var(--g)}.field{margin-top:14px}.field label{font-size:15px;font-weight:600}
+input::placeholder{color:#485f5a}input[type=range]{width:100%;margin:5px 0 0;display:block}.toggles{display:grid;gap:6px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}.toggles label{display:flex;align-items:center;gap:8px;cursor:pointer}input[type=checkbox]{width:17px;height:17px;margin:0}
+#animalList{display:grid;gap:7px;margin:13px 0}.pet{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px;border:1px solid var(--line);font-size:17px;align-items:center;padding:8px 12px}
+.pet small{font-weight:500}.pet[aria-pressed=true]{background:#e4f4ec;color:#062f27;box-shadow:inset 4px 0 #075549}
+.pet .num{text-align:right;font-size:14px}.status{font-size:14px;color:#086040}.r1,.r2{color:#844100}.r3{color:#a2201c}
+#detail h2{font-size:24px}#detail .pair span{font-weight:bold}#meta{margin:4px 0 10px}#story{font-size:15px}
+.stats{margin:12px 0;gap:15px}.stats div{flex:1;font-size:14px}.stats b{display:block;font-size:24px}.stats i{display:block;background:#dce5df;height:5px;margin-top:4px;border-radius:6px}.stats em{display:block;height:100%;background:var(--g);border-radius:6px}
+.notice{padding:11px 13px;border-radius:8px;line-height:1.55;font-size:15px;background:#e1f4eb;color:#084836}
+.notice.r1,.notice.r2{background:#fff0d8;color:#703700}.notice.r3{background:#ffe8e4;color:#922019}
+#aiBox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.line input,input[type=number]{border:1px solid #92a69d;border-radius:6px;padding:7px;cursor:text;min-width:0;width:100%;background:white}
+.line button{flex-shrink:0}.line{gap:6px;margin-bottom:9px}.line input{font-size:15px}#guard{width:100%;font-size:15px;margin-top:8px}
+#guardOut:not(:empty){margin-top:9px;font-size:15px;padding:9px 12px;border-left:4px solid currentColor;background:#f2f6f4}#guardOut.r3{background:#ffe8e4}
+details{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-size:15px}summary{cursor:pointer;font-weight:bold;color:var(--g)}details p{margin:8px 0}
+.food{margin-top:14px;display:flex;gap:23px;align-items:center;padding:14px 18px}.food label{display:flex;align-items:center;gap:7px;font-size:15px}input[type=number]{width:78px;padding:5px}output{color:var(--g);font-weight:bold;font-size:21px;margin-left:auto}footer{padding:12px 0 0}
+@media(max-width:1120px){.grid{grid-template-columns:1fr 1.25fr}#detail{grid-column:1/-1}.food{flex-wrap:wrap;gap:14px}nav span{display:none}}
+@media(max-width:700px){header div,main{width:94%}h1{font-size:23px}h1 span,header b{font-size:13px}header b{max-width:95px;text-align:right}h1{white-space:nowrap}h1 span{display:block;margin:3px 0 0}nav div{width:100%;gap:5px}nav button{flex:1;padding:9px 1px;font-size:14px}nav{margin:10px 0}.grid{grid-template-columns:minmax(0,1fr);gap:10px}#detail{grid-row:1}#settings{grid-row:3}section,aside{padding:14px}#detail h2{font-size:22px}.line{flex-wrap:wrap}.line input{flex:1;min-width:145px}.line button{padding:7px}.food{display:grid;grid-template-columns:1fr;gap:10px}.food label{justify-content:space-between}output{margin:0}footer{display:block}footer span{display:block}.stats{gap:7px}.stats div{font-size:13px}.pet{padding:9px}.pair{gap:4px}}
+</style>
+</head>
+<body>
+<header><div><h1>ShelterMatch TW<span>收容犬貓媒合工作台</span></h1><b>AI for Pets <span style="display:inline-block">流浪動物福利</span></b></div></header>
+<main>
+<nav aria-label="家庭情境"><div><button id="ideal" onclick="applyPreset('ideal')">理想家庭</button><button id="unnetted" onclick="applyPreset('unnetted')">高樓未封窗</button><button id="busy" onclick="applyPreset('busy')">忙碌長獨處</button></div><span>情境示範　／　6 隻虛構犬貓　／　資料只在本機運算</span></nav>
+<div class="grid">
+<aside id="settings"><div class="pair"><h2>家庭條件</h2><small>調整後即時重算</small></div>
+<div class="field">
+        <label class="pair" for="homeAreaPing"><span>室內可用坪數</span><span id="vPing">22 坪</span></label>
+        <input id="homeAreaPing" type="range" min="6" max="50" value="22" />
+      </div>
+      <div class="field">
+        <label class="pair" for="floorLevel"><span>居住樓層</span><span id="vFloor">5 樓</span></label>
+        <input id="floorLevel" type="range" min="1" max="15" value="5" />
+      </div>
+      <div class="field">
+        <label class="pair" for="dailyAloneHours"><span>每日毛孩獨處時數</span><span id="vAlone">6 小時</span></label>
+        <input id="dailyAloneHours" type="range" min="1" max="14" value="6" />
+      </div>
+      <div class="field">
+        <label class="pair" for="dailyExerciseMins"><span>每日散步／互動分鐘</span><span id="vWalk">45 分鐘</span></label>
+        <input id="dailyExerciseMins" type="range" min="10" max="120" step="5" value="45" />
+      </div>
+      <div class="field">
+        <label class="pair" for="monthlyBudgetNtd"><span>每月照護與醫療預算</span><span id="vBudget">NT$4,500</span></label>
+        <input id="monthlyBudgetNtd" type="range" min="1200" max="10000" step="300" value="4500" />
+      </div>
+
+      
+<div class="toggles">
+<label><input id="landlordApproved" type="checkbox" checked>自有住宅或房東已同意</label>
+<label><input id="hasWindowNetting" type="checkbox" checked>已裝防墜封窗網</label>
+<label><input id="hasYoungKids" type="checkbox">家有 6 歲以下幼童</label>
+<label><input id="hasOtherPets" type="checkbox">家中已有其他寵物</label>
+</div></aside>
+<section id="results"><div class="pair"><h2>配對結果</h2><strong id="kpiSafe"></strong></div>
+<div id="animalList"></div><p class="small">同級依適配與滯留分排序。點選犬貓看原因。</p></section>
+<section id="detail" aria-label="個案評估">
+<div class="pair"><h2 id="name"></h2><span id="risk"></span></div>
+<p class="small" id="meta"></p><p id="story"></p><div class="stats" id="scores"></div>
+<div id="advice" role="status"></div>
+<div id="aiBox"><h3>AI 行為比對 <small>／ 離線近鄰模型</small></h3>
+<div class="line"><input type="text" aria-label="行為紀錄" id="note" maxlength="120" placeholder="例如獨處時持續吠叫"><button class="primary" id="infer">比對</button></div>
+<div id="match" class="small" aria-live="polite"></div>
+<button id="guard" onclick="runGuardrailTest()">模擬 AI 建議低風險，驗證降級攔截</button>
+<div id="guardOut" role="status"></div></div>
+<details id="plan"><summary>3-3-3 減壓照護計畫</summary><div id="planText"></div></details>
+</section></div>
+<section class="food"><div><h2>助糧試算</h2><small>示例用量，依所方實際需求調整</small></div>
+<label>捐糧量（公斤）<input type="number" id="kg" min="0.1" step="0.1" value="10"></label>
+<label>每隻每日（克）<input type="number" id="grams" min="1" value="200"></label>
+<label>支援隻數<input type="number" id="count" min="1" value="5"></label><output id="days"></output></section>
+<footer><span>依農業部「動物認領養」欄位設計，個案由收容人員複核。</span><span>滯留分採 Cox 概念與假設權重，分數不代表機率。</span></footer>
+</main>
+<script src="src/engine.js"></script>
+<script>
+const SAMPLE_ANIMALS = [
+  {
+    id: 'MOA-KL-218',
+    name: '阿墨（基隆寵物銀行）',
+    species: 'dog',
+    size: 'large',
+    ageYears: 6.5,
+    coatColor: '黑色',
+    shelterName: '基隆市寵物銀行',
+    daysInShelter: 218,
+    shynessLevel: 4,
+    energyLevel: 3,
+    separationAnxiety: 2,
+    specialMedicalCare: false,
+    kidFriendly: true,
+    petFriendly: true,
+    story: '在山區救援入所已 218 天的溫和黑色成犬，起初看到陌生人會縮在角落，但只要坐下來給牠 5 分鐘就會輕靠膝蓋討摸。',
+  },
+  {
+    id: 'MOA-NTP-145',
+    name: '阿花（板橋動物之家）',
+    species: 'cat',
+    size: 'small',
+    ageYears: 8.0,
+    coatColor: '虎斑三花',
+    shelterName: '新北市板橋動物之家',
+    daysInShelter: 145,
+    shynessLevel: 4,
+    energyLevel: 2,
+    separationAnxiety: 1,
+    specialMedicalCare: true,
+    kidFriendly: true,
+    petFriendly: false,
+    story: '原飼主年邁入院後送養的 8 歲熟齡貓，安靜愛曬太陽，有特殊飲食需求，優先安排單貓家庭面談。',
+  },
+  {
+    id: 'MOA-TPE-190',
+    name: '大壯（台北動物之家）',
+    species: 'dog',
+    size: 'large',
+    ageYears: 4.0,
+    coatColor: '深棕虎斑',
+    shelterName: '臺北市動物之家',
+    daysInShelter: 190,
+    shynessLevel: 2,
+    energyLevel: 5,
+    separationAnxiety: 4,
+    specialMedicalCare: false,
+    kidFriendly: false,
+    petFriendly: true,
+    story: '精力充沛的 24 公斤高山米克斯，熱愛登山與長距離快走。曾因前飼主工時過長出現吠叫而被退養，急需高陪伴家庭。',
+  },
+  {
+    id: 'MOA-HC-098',
+    name: '暖暖（新竹動物保護園區）',
+    species: 'dog',
+    size: 'medium',
+    ageYears: 7.5,
+    coatColor: '黑色',
+    shelterName: '新竹市動物保護教育園區',
+    daysInShelter: 98,
+    shynessLevel: 3,
+    energyLevel: 2,
+    separationAnxiety: 2,
+    specialMedicalCare: true,
+    kidFriendly: true,
+    petFriendly: true,
+    story: '個性極穩定的熟齡黑犬，散步不爆衝、定點如廁率高，僅需定期追蹤輕度關節保養，是長輩與首養族的溫柔夥伴。',
+  },
+  {
+    id: 'MOA-TC-062',
+    name: '橘子（台中南屯園區）',
+    species: 'cat',
+    size: 'small',
+    ageYears: 2.0,
+    coatColor: '橘白',
+    shelterName: '臺中市動物之家南屯園區',
+    daysInShelter: 62,
+    shynessLevel: 2,
+    energyLevel: 3,
+    separationAnxiety: 2,
+    specialMedicalCare: false,
+    kidFriendly: true,
+    petFriendly: true,
+    story: '親人愛翻肚的兩歲橘白成貓，好奇心強、會嘗試撥開紗窗，領養家庭務必備妥完整門窗防墜封網。',
+  },
+  {
+    id: 'MOA-TY-012',
+    name: '奶球（桃園動保園區）',
+    species: 'dog',
+    size: 'small',
+    ageYears: 0.5,
+    coatColor: '米白色',
+    shelterName: '桃園市動物保護教育園區',
+    daysInShelter: 12,
+    shynessLevel: 1,
+    energyLevel: 4,
+    separationAnxiety: 3,
+    specialMedicalCare: false,
+    kidFriendly: true,
+    petFriendly: true,
+    story: '入所僅 12 天的米白小型幼犬，看見玩具就會跑來，需要有人陪牠練習安靜休息。',
+  },
+];
+
+function getAdopter() {
+  return {
+    homeAreaPing: Number(document.getElementById('homeAreaPing').value),
+    floorLevel: Number(document.getElementById('floorLevel').value),
+    dailyAloneHours: Number(document.getElementById('dailyAloneHours').value),
+    dailyExerciseMins: Number(document.getElementById('dailyExerciseMins').value),
+    monthlyBudgetNtd: Number(document.getElementById('monthlyBudgetNtd').value),
+    landlordApproved: document.getElementById('landlordApproved').checked,
+    hasWindowNetting: document.getElementById('hasWindowNetting').checked,
+    hasYoungKids: document.getElementById('hasYoungKids').checked,
+    hasOtherPets: document.getElementById('hasOtherPets').checked,
+  };
+}
+
+function applyPreset(mode) {
+  if (mode === 'ideal') {
+    homeAreaPing.value = 28; floorLevel.value = 4; dailyAloneHours.value = 5;
+    dailyExerciseMins.value = 60; monthlyBudgetNtd.value = 5400;
+    landlordApproved.checked = true; hasWindowNetting.checked = true;
+    hasYoungKids.checked = false; hasOtherPets.checked = false;
+  } else if (mode === 'unnetted') {
+    homeAreaPing.value = 18; floorLevel.value = 9; dailyAloneHours.value = 6;
+    dailyExerciseMins.value = 40; monthlyBudgetNtd.value = 4200;
+    landlordApproved.checked = true; hasWindowNetting.checked = false;
+    hasYoungKids.checked = false; hasOtherPets.checked = false;
+  } else {
+    homeAreaPing.value = 10; floorLevel.value = 6; dailyAloneHours.value = 12;
+    dailyExerciseMins.value = 15; monthlyBudgetNtd.value = 2100;
+    landlordApproved.checked = true; hasWindowNetting.checked = true;
+    hasYoungKids.checked = true; hasOtherPets.checked = true;
+  }
+  preset=mode;
+  selected=mode==='busy'?SAMPLE_ANIMALS[2].id:mode==='unnetted'?SAMPLE_ANIMALS[1].id:null;
+  render();
+}
+
+const $ = id => document.getElementById(id);
+const labels = ['可面談','需補強','高風險','紅燈攔截'];
+const notes = {};
+let current, selected, preset;
+const shortName = a => a.name.split('（')[0];
+function food(){
+  const n = ShelterMatch.foodEstimate(+$('kg').value, +$('grams').value, +$('count').value);
+  $('days').textContent = ['kg','grams','count'].every(k => $(k).value && $(k).validity.valid) ? '可支援 ' + n + ' 整天' : '請確認用量與隻數';
+}
+function runGuardrailTest(){
+  const {guard,fit} = current;
+  const test = ShelterMatch.applyAiSafetyGuard(guard.finalLevel,0);
+  $('guardOut').className = 'r'+test.finalLevel;
+  $('guardOut').textContent = (test.downgradeBlocked ? '已阻擋 AI 降級' : '維持原判定') +
+    '　規則 '+fit.ruleFloor+(guard.escalatedByAi?' ／ 已升至 '+guard.finalLevel:'')+' ／ 模擬 AI 0 ／ 最終 '+test.finalLevel+'（'+labels[test.finalLevel]+'）';
+}
+function render(){
+  const a=getAdopter();
+  ['ideal','unnetted','busy'].forEach(k=>$(k).setAttribute('aria-pressed',k===preset));
+  ['vPing','vFloor','vAlone','vWalk','vBudget'].forEach((id,i)=>{
+    $(id).textContent=[a.homeAreaPing+' 坪',a.floorLevel+' 樓',a.dailyAloneHours+' 小時',a.dailyExerciseMins+' 分鐘','NT$'+a.monthlyBudgetNtd.toLocaleString('en-US')][i];
+  });
+  const ranked = ShelterMatch.rankShelterAnimals(SAMPLE_ANIMALS,a,notes);
+  current=ranked.find(r=>r.animal.id===selected)||ranked[0];
+  selected=current.animal.id;
+  $('kpiSafe').textContent = ranked.filter(r=>r.guard.finalLevel===0).length+' / 6 可面談';
+  $('animalList').innerHTML = ranked.map(({animal,guard,hazard},i)=>
+    `<button class="pet" data-id="${animal.id}" aria-pressed="${selected===animal.id}">
+    <span>${shortName(animal)}　${animal.species==='cat'?'貓':'犬'}</span><span class="status r${guard.finalLevel}">${labels[guard.finalLevel]}</span>
+    <small>入所 ${animal.daysInShelter} 天</small><small class="num">滯留分 ${hazard.hazardScore}</small></button>`).join('');
+  const {animal,fit,hazard,plan,guard,match,fairRankScore}=current;
+  $('name').textContent=shortName(animal)+'　'+animal.ageYears+' 歲';
+  $('risk').textContent=labels[guard.finalLevel];
+  $('risk').className='r'+guard.finalLevel;
+  $('meta').textContent=animal.shelterName+'　'+animal.coatColor+({large:'大型',medium:'中型',small:'小型'})[animal.size]+(animal.species==='dog'?'犬':'貓')+'　入所 '+animal.daysInShelter+' 天';
+  $('story').textContent=animal.story;
+  $('scores').innerHTML=[['家庭適配度',fit.fitScore],['滯留分',hazard.hazardScore],['排序分',guard.finalLevel===3?'暫停':fairRankScore]].map(([label,v])=>`<div>${label}<b>${v}</b><i><em style="width:${Number(v)||0}%"></em></i></div>`).join('');
+  $('advice').className='notice r'+guard.finalLevel;
+  $('advice').textContent=[...fit.blockers,...fit.warnings,guard.escalatedByAi?'請先由志工複核行為紀錄。':''].filter(Boolean).join(' ') || fit.strengths.slice(0,2).join('，')+'。';
+  $('planText').innerHTML=Object.values(plan).map(t=>'<p>'+t.replace(animal.name,shortName(animal))+'</p>').join('');
+  $('plan').open=false;
+  $('plan').hidden=guard.finalLevel>=2;
+  $('note').value=notes[selected]||'';
+  $('match').textContent=match ? '近鄰「'+match.sample+'」　相似度 '+Math.round(100*match.similarity)+'%　建議 '+match.level+' 級。'+match.prompt :
+    notes[selected]?'無可靠比對，請由志工確認。':'可補充行為紀錄。最終等級取規則與 AI 的較高值。';
+  $('guardOut').textContent='';
+}
+$('infer').onclick=()=>{notes[selected]=$('note').value.trim();render()};
+$('note').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('infer').click()};
+$('animalList').onclick=e=>{
+  const el=e.target.closest('button');
+  if(!el)return;
+  selected=el.dataset.id;
+  render();
+  if(innerWidth<=700)$('detail').scrollIntoView();
+  else document.querySelector('.pet[aria-pressed=true]').focus({preventScroll:true});
+};
+$('settings').oninput=()=>{preset='';render()};
+document.querySelector('.food').oninput=food;
+applyPreset('ideal');food();
+</script></body></html>
