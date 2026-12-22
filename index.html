@@ -36,8 +36,8 @@ details{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-s
 </style>
 </head>
 <body>
-<header><div><h1>ShelterMatch TW<span>收容犬貓媒合工作台</span></h1><b>AI for Pets <span style="display:inline-block">流浪動物福利</span></b></div></header>
-<main>
+<header><div><h1>ShelterMatch TW<span>收容犬貓媒合工作台</span></h1><b>AI for Pets <span style="display:inline-block">流浪動物福利</span></b></div></header><aside style="max-width:1150px;margin:10px auto;padding:10px 16px;font:15px/1.55 Microsoft JhengHei,sans-serif;background:#edf7f4;color:#163d39;border-left:4px solid #22796e">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。 <a style="color:#145f54;font-weight:bold" href="results.html">查看四種測試結果 ↗</a></aside>
+<main><p>六隻皆為虛構個案。請點選個案，補充行為後按「比對」。</p>
 <nav aria-label="家庭情境"><div><button id="ideal" onclick="applyPreset('ideal')">理想家庭</button><button id="unnetted" onclick="applyPreset('unnetted')">高樓未封窗</button><button id="busy" onclick="applyPreset('busy')">忙碌長獨處</button></div><span>情境示範　／　6 隻虛構犬貓　／　資料只在本機運算</span></nav>
 <div class="grid">
 <aside id="settings"><div class="pair"><h2>家庭條件</h2><small>調整後即時重算</small></div>
@@ -74,7 +74,7 @@ details{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-s
 <section id="detail" aria-label="個案評估">
 <div class="pair"><h2 id="name"></h2><span id="risk"></span></div>
 <p class="small" id="meta"></p><p id="story"></p><div class="stats" id="scores"></div>
-<div id="advice" role="status"></div>
+<details><summary>這些分數怎麼來？</summary>家庭條件不符會扣適配分。滯留分反映等待時間與個案特徵。先依風險分組，組內取適配分 72% 加滯留分 28%，權重為示範假設。只看適配分時，兩隻同分就無法區分等待處境。<p id="baseline"></p></details><div id="advice"  role="status"></div>
 <div id="aiBox"><h3>AI 行為比對 <small>／ 離線近鄰模型</small></h3>
 <div class="line"><input type="text" aria-label="行為紀錄" id="note" maxlength="120" placeholder="例如獨處時持續吠叫"><button class="primary" id="infer">比對</button></div>
 <div id="match" class="small" aria-live="polite"></div>
@@ -86,7 +86,7 @@ details{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-s
 <label>捐糧量（公斤）<input type="number" id="kg" min="0.1" step="0.1" value="10"></label>
 <label>每隻每日（克）<input type="number" id="grams" min="1" value="200"></label>
 <label>支援隻數<input type="number" id="count" min="1" value="5"></label><output id="days"></output></section>
-<footer><span>依農業部「動物認領養」欄位設計，個案由收容人員複核。</span><span>滯留分採 Cox 概念與假設權重，分數不代表機率。</span></footer>
+<footer><span>依農業部「動物認領養」欄位設計，虛構情境，實務須由收容人員複核。</span><span>滯留分採 Cox 概念與假設權重，分數不代表機率。</span></footer>
 </main>
 <script src="src/engine.js"></script>
 <script>
@@ -259,25 +259,27 @@ function render(){
   $('kpiSafe').textContent = ranked.filter(r=>r.guard.finalLevel===0).length+' / 6 可面談';
   $('animalList').innerHTML = ranked.map(({animal,guard,hazard},i)=>
     `<button class="pet" data-id="${animal.id}" aria-pressed="${selected===animal.id}">
-    <span>${shortName(animal)}　${animal.species==='cat'?'貓':'犬'}</span><span class="status r${guard.finalLevel}">${labels[guard.finalLevel]}</span>
+    <span>${shortName(animal)}　${animal.species==='cat'?'貓':'犬'}</span><span class="status r${guard.finalLevel}">${(guard.review?'待專業複核，暫停面談與排序':labels[guard.finalLevel])}</span>
     <small>入所 ${animal.daysInShelter} 天</small><small class="num">滯留分 ${hazard.hazardScore}</small></button>`).join('');
   const {animal,fit,hazard,plan,guard,match,fairRankScore}=current;
   $('name').textContent=shortName(animal)+'　'+animal.ageYears+' 歲';
-  $('risk').textContent=labels[guard.finalLevel];
+  $('risk').textContent=(guard.review?'待專業複核，暫停面談與排序':labels[guard.finalLevel]);
   $('risk').className='r'+guard.finalLevel;
   $('meta').textContent=animal.shelterName+'　'+animal.coatColor+({large:'大型',medium:'中型',small:'小型'})[animal.size]+(animal.species==='dog'?'犬':'貓')+'　入所 '+animal.daysInShelter+' 天';
   $('story').textContent=animal.story;
-  $('scores').innerHTML=[['家庭適配度',fit.fitScore],['滯留分',hazard.hazardScore],['排序分',guard.finalLevel===3?'暫停':fairRankScore]].map(([label,v])=>`<div>${label}<b>${v}</b><i><em style="width:${Number(v)||0}%"></em></i></div>`).join('');
+  $('scores').innerHTML=[['家庭適配度',guard.review?'暫停':fit.fitScore],['滯留分',hazard.hazardScore],['排序分',guard.finalLevel===3?'暫停':fairRankScore]].map(([label,v])=>`<div>${label}<b>${v}</b><i><em style="width:${Number(v)||0}%"></em></i></div>`).join('');
+  $('baseline').textContent=guard.finalLevel===3?'複核前不提供排名。':'只看家庭 '+fit.fitScore+' 分，加入滯留因素後為 '+fairRankScore+' 分。';
   $('advice').className='notice r'+guard.finalLevel;
-  $('advice').textContent=[...fit.blockers,...fit.warnings,guard.escalatedByAi?'請先由志工複核行為紀錄。':''].filter(Boolean).join(' ') || fit.strengths.slice(0,2).join('，')+'。';
+  $('advice').textContent=guard.review?'待專業複核，暫停面談與排序。請由收容人員確認行為紀錄。':[...fit.blockers,...fit.warnings,guard.escalatedByAi?'請先由志工複核行為紀錄。':''].filter(Boolean).join(' ') || fit.strengths.slice(0,2).join('，')+'。';
   $('planText').innerHTML=Object.values(plan).map(t=>'<p>'+t.replace(animal.name,shortName(animal))+'</p>').join('');
   $('plan').open=false;
   $('plan').hidden=guard.finalLevel>=2;
   $('note').value=notes[selected]||'';
-  $('match').textContent=match ? '近鄰「'+match.sample+'」　相似度 '+Math.round(100*match.similarity)+'%　建議 '+match.level+' 級。'+match.prompt :
+  $('match').textContent=match?.safety?'高風險行為｜'+match.prompt:guard.review?'缺少明確紀錄或需要人工判讀。':match ? '近鄰「'+match.sample+'」　相似度 '+Math.round(100*match.similarity)+'%　建議 '+match.level+' 級。'+match.prompt :
     notes[selected]?'無可靠比對，請由志工確認。':'可補充行為紀錄。最終等級取規則與 AI 的較高值。';
   $('guardOut').textContent='';
 }
+$('note').oninput=()=>{const pos=$('note').selectionStart;notes[selected]=$('note').value;render();$('note').setSelectionRange(pos,pos)};
 $('infer').onclick=()=>{notes[selected]=$('note').value.trim();render()};
 $('note').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('infer').click()};
 $('animalList').onclick=e=>{

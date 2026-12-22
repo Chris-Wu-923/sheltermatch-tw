@@ -269,7 +269,9 @@ function rankShelterAnimals(animals, adopter, notes = {}) {
       const hazard = computeStayHazard(animal);
       const fit = evaluateAdoptionFit(animal, adopter);
       const match = matchObservation(notes[animal.id]);
-      const guard = applyAiSafetyGuard(fit.ruleFloor, match?.level);
+      const review = Object.hasOwn(notes,animal.id) && (!match || match.safety || match.level>=3);
+      const guard = applyAiSafetyGuard(review?3:fit.ruleFloor, match?.level);
+      guard.review=Boolean(review);
       // 先按安全等級分組，組內再依適配度與滯留分排序。
       const fairRankScore =
         guard.finalLevel >= RISK_LEVELS.BLOCK
@@ -322,8 +324,14 @@ const observations = [
   ['聽到門鈴會躲到桌下', 1, '對聲響敏感，請準備可躲藏的角落。'],
   ['獨處時安靜休息', 0, '這筆紀錄未提示額外風險。'],
   ['親人溫和喜歡靠近人', 0, '這筆紀錄未提示額外風險。'],
+  ['個性親人喜歡被摸', 0, '這筆紀錄未提示額外風險。'],
+  ['個性穩定愛撒嬌', 0, '這筆紀錄未提示額外風險。'],
 ];
 function matchObservation(note) {
+  if(/咬人|咬傷|咬了|咬過|想咬|撲咬|低吼|齜牙|攻擊|抓傷|護食/.test(note||'')) {
+    if(/未曾|沒有|不會|從不/.test(note)) return null;
+    return {safety:true,level:3,prompt:'先停止接觸，交由收容人員確認發生情境。'};
+  }
   function pairs(text) {
     const chars = String(text || '').slice(0, 120).replace(/[^一-鿿]/g, '');
     return new Set(Array.from(chars.slice(1), (c, i) => chars[i] + c));
