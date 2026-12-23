@@ -3,294 +3,734 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ShelterMatch TW｜收容犬貓媒合工作台</title>
+<title>ShelterMatch TW 收容犬貓媒合工作台</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="公立收容所用的認養媒合網頁：志工寫一句話，AI 標出個性，再依家庭條件排面談順序。">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#142f2a;font:16px/1.5 "Microsoft JhengHei",sans-serif;--g:#075549;--r:#a52b24;--line:#d6ded7}
-button,input{font:inherit;color:inherit;accent-color:var(--g);cursor:pointer}
-button{font-weight:bold;border:1px solid #91aba2;background:white;padding:8px 12px;border-radius:7px}
-button:hover{background:#e8f3ef}button[aria-pressed=true],button.primary{background:var(--g);color:white;border-color:var(--g)}
-:focus-visible{outline:3px solid #e2882a;outline-offset:2px}
-header{background:#073e36;color:white}header div,main{width:min(1400px,96%);margin:auto}
-header div,nav,.pair,.stats,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
-header div{padding:15px 0}h1{font:700 28px Georgia,serif;margin:0}h1 span{font:600 17px "Microsoft JhengHei";margin-left:18px}
-header b{color:#ffdd96;font-size:15px}nav{margin:16px 0}nav div{display:flex;gap:8px}nav span{font-size:15px}
-main{padding-bottom:12px}.grid{display:grid;grid-template-columns:26fr 32fr 42fr;gap:14px;align-items:stretch}
-section,aside{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
-h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:17px;margin-bottom:6px}
-.small,small,footer{font-size:14px;color:#395451}.pair strong{color:var(--g)}.field{margin-top:14px}.field label{font-size:15px;font-weight:600}
-input::placeholder{color:#485f5a}input[type=range]{width:100%;margin:5px 0 0;display:block}.toggles{display:grid;gap:6px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}.toggles label{display:flex;align-items:center;gap:8px;cursor:pointer}input[type=checkbox]{width:17px;height:17px;margin:0}
-#animalList{display:grid;gap:7px;margin:13px 0}.pet{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px;border:1px solid var(--line);font-size:17px;align-items:center;padding:8px 12px}
-.pet small{font-weight:500}.pet[aria-pressed=true]{background:#e4f4ec;color:#062f27;box-shadow:inset 4px 0 #075549}
-.pet .num{text-align:right;font-size:14px}.status{font-size:14px;color:#086040}.r1,.r2{color:#844100}.r3{color:#a2201c}
-#detail h2{font-size:24px}#detail .pair span{font-weight:bold}#meta{margin:4px 0 10px}#story{font-size:15px}
-.stats{margin:12px 0;gap:15px}.stats div{flex:1;font-size:14px}.stats b{display:block;font-size:24px}.stats i{display:block;background:#dce5df;height:5px;margin-top:4px;border-radius:6px}.stats em{display:block;height:100%;background:var(--g);border-radius:6px}
-.notice{padding:11px 13px;border-radius:8px;line-height:1.55;font-size:15px;background:#e1f4eb;color:#084836}
-.notice.r1,.notice.r2{background:#fff0d8;color:#703700}.notice.r3{background:#ffe8e4;color:#922019}
-#aiBox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.line input,input[type=number]{border:1px solid #92a69d;border-radius:6px;padding:7px;cursor:text;min-width:0;width:100%;background:white}
-.line button{flex-shrink:0}.line{gap:6px;margin-bottom:9px}.line input{font-size:15px}#guard{width:100%;font-size:15px;margin-top:8px}
-#guardOut:not(:empty){margin-top:9px;font-size:15px;padding:9px 12px;border-left:4px solid currentColor;background:#f2f6f4}#guardOut.r3{background:#ffe8e4}
-details{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-size:15px}summary{cursor:pointer;font-weight:bold;color:var(--g)}details p{margin:8px 0}
-.food{margin-top:14px;display:flex;gap:23px;align-items:center;padding:14px 18px}.food label{display:flex;align-items:center;gap:7px;font-size:15px}input[type=number]{width:78px;padding:5px}output{color:var(--g);font-weight:bold;font-size:21px;margin-left:auto}footer{padding:12px 0 0}
-@media(max-width:1120px){.grid{grid-template-columns:1fr 1.25fr}#detail{grid-column:1/-1}.food{flex-wrap:wrap;gap:14px}nav span{display:none}}
-@media(max-width:700px){header div,main{width:94%}h1{font-size:23px}h1 span,header b{font-size:13px}header b{max-width:95px;text-align:right}h1{white-space:nowrap}h1 span{display:block;margin:3px 0 0}nav div{width:100%;gap:5px}nav button{flex:1;padding:9px 1px;font-size:14px}nav{margin:10px 0}.grid{grid-template-columns:minmax(0,1fr);gap:10px}#detail{grid-row:1}#settings{grid-row:3}section,aside{padding:14px}#detail h2{font-size:22px}.line{flex-wrap:wrap}.line input{flex:1;min-width:145px}.line button{padding:7px}.food{display:grid;grid-template-columns:1fr;gap:10px}.food label{justify-content:space-between}output{margin:0}footer{display:block}footer span{display:block}.stats{gap:7px}.stats div{font-size:13px}.pet{padding:9px}.pair{gap:4px}}
+:root{--ink:#17211e;--line:#dfe4e2;--soft:#f4f6f5;--green:#0e5b49;--green2:#e3f0eb;--amber:#8a4b00;--amber2:#fdf1dc;--red:#9d231c;--red2:#fbe9e7;--mark:#ffe28a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.55 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #9fb3ac;background:#fff;border-radius:8px;padding:7px 14px;font-weight:600}
+button:hover{background:var(--soft)}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+:focus-visible{outline:3px solid #d9822b;outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand b{font-size:20px;letter-spacing:.2px}
+.brand span{font-size:14px;font-weight:600;color:var(--green)}
+nav{display:flex;gap:4px}
+nav button{border:0;border-radius:999px;padding:6px 13px;white-space:nowrap;font-size:14px}
+nav button[aria-selected=true]{background:var(--ink);color:#fff}
+.scope{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.scope select{border:1px solid #9fb3ac;border-radius:8px;padding:6px 6px;max-width:250px;font-weight:600;font-size:14px}
+.scope button{padding:6px 10px;font-size:14px}
+main{flex:1 1 auto;min-height:0}
+.view{display:none;height:100%}
+.view.on{display:grid}
+#matchView{grid-template-columns:286px 372px minmax(0,1fr)}
+.col{overflow:auto;min-height:0;padding:14px 16px}
+.col+.col{border-left:1px solid var(--line)}
+.form h2,.list h2{font-size:16px;margin-bottom:8px}
+.seg{display:flex;border:1px solid #9fb3ac;border-radius:8px;overflow:hidden;margin:4px 0 10px}
+.seg button{flex:1;border:0;border-radius:0;padding:6px 2px;font-size:14px}
+.seg button+button{border-left:1px solid #9fb3ac}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.field{margin:9px 0}
+.field .top{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.field input[type=range]{width:100%;accent-color:var(--green);margin:2px 0 0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:14px;margin:8px 0}
+.checks label{display:flex;gap:6px;align-items:center}
+.checks input{width:16px;height:16px;accent-color:var(--green);margin:0}
+.source{font-size:13px;margin-top:14px;line-height:1.6}
+.group{margin:2px 0 12px}
+.group h3{font-size:14px;display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:2px}
+.group.expert h3{border-color:var(--amber)}.group.blocked h3{border-color:var(--red)}.group.closed h3{border-color:var(--ink)}
+.item{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 4px;font-weight:400}
+.item[aria-current=true]{background:var(--green2)}
+.item img,.item .noimg{width:58px;height:58px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.item strong{display:block;font-size:15px}
+.item .tags{display:block;font-size:13px}
+.item .days{text-align:right;font-size:13px;white-space:nowrap}
+.item .days b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.more{width:100%;border:0;font-size:14px;color:var(--green);padding:6px}
+.detail{padding:16px 22px}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:18px}
+.hero img,.hero .noimg{width:200px;height:200px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.badge{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;background:var(--green2);color:var(--green)}
+.badge.check{background:var(--soft);color:var(--ink)}
+.badge.expert,.badge.unknown{background:var(--amber2);color:var(--amber)}
+.badge.blocked{background:var(--red2);color:var(--red)}
+.badge.closed{background:var(--ink);color:#fff}
+.hero h2{font-size:28px;line-height:1.3;margin:6px 0 2px}
+.meta{font-size:14px}
+.wait{font-size:16px;margin-top:8px}
+.wait b{font-size:22px;font-variant-numeric:tabular-nums;color:#b04712}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+section{margin-top:18px}
+section>h3{font-size:16px;margin-bottom:6px}
+.remark{font-size:17px;line-height:2;background:var(--soft);border-radius:8px;padding:10px 14px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:1px 2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tags-table td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tags-table td:first-child{font-weight:700;white-space:nowrap;width:1%;padding-right:18px}
+.tags-table td:last-child{white-space:nowrap;text-align:right;width:1%}
+.obs{display:flex;gap:8px;margin-top:10px}
+.obs input{flex:1;border:1px solid #9fb3ac;border-radius:8px;padding:8px 10px;min-width:0}
+.obs-list{font-size:14px;margin-top:6px}
+.obs-list div{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}
+.obs-list button{border:0;padding:0 4px;font-weight:400;text-decoration:underline;margin-left:auto}
+ul.plain{list-style:none}
+ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}
+li.block{color:var(--red);font-weight:700}
+li.expert{color:var(--amber);font-weight:700}
+.advice-note{border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:14px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.plan div{padding:8px 12px 0 0;font-size:14px}
+.plan h4{margin:0 0 4px;font-size:14px}
+.plan ul{padding-left:18px}
+/* 留所最久 */
+#waitView,#statView{display:none;overflow:auto;padding:18px 22px}
+#waitView.on,#statView.on{display:block}
+.wait-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.wait-head h2,#statView h2{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.tile{border:0;padding:0;text-align:left;font-weight:400;border-radius:0;background:#fff}
+.tile img,.tile .noimg{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:var(--soft);display:block}
+.tile .d{font-size:22px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .d small{font-size:14px;font-weight:400}
+.tile .n{display:block;font-weight:700}
+.tile .t{display:block;font-size:13px}
+.noimg{display:flex;align-items:center;justify-content:center;font-size:12px}
+.kpis{display:flex;flex-wrap:wrap;margin:10px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpis div{padding:10px 28px 10px 0;margin-right:28px}
+.kpis div+div{border-left:1px solid var(--line);padding-left:28px}
+.kpis b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.bars i{display:block;height:16px;background:var(--green);border-radius:2px}
+.bars i.alt{background:#b04712}
+.bars span:nth-child(3n){font-variant-numeric:tabular-nums;text-align:right}
+.priority td,.priority th{border-bottom:1px solid var(--line);padding:6px 8px 6px 0;text-align:left}
+.priority th{border-bottom:2px solid var(--ink)}
+.priority img{width:44px;height:44px;object-fit:cover;border-radius:5px}
+/* 彈窗 */
+dialog{border:0;border-radius:12px;padding:0;width:min(780px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,16,.55)}
+.sheet{padding:26px 30px;font-size:14px;line-height:1.55}
+.sheet h2{font-size:22px}
+.sheet h3{font-size:15px;margin:14px 0 4px;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.sheet .head{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-top:10px}
+.sheet img,.sheet .noimg{width:120px;height:120px;object-fit:cover;border-radius:8px}
+.sheet .date{display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:700}
+.sheet input[type=date]{border:1px solid #9fb3ac;border-radius:6px;padding:4px 8px}
+.sheet ol{padding-left:20px}
+.sheet ol li{padding:3px 0}
+.sheet .proc{list-style:none;padding:0;margin:4px 0 0}.sheet .proc li{padding:2px 0 2px 24px;position:relative}
+.sheet .proc li::before{content:'';position:absolute;left:2px;top:7px;width:11px;height:11px;border:1.5px solid var(--ink)}
+.sheet .law{margin-top:4px}
+.line{display:block;border-bottom:1px solid #9aa;height:22px}.line.short{display:inline-block;width:160px;height:16px;margin-left:6px}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}
+textarea{width:100%;border:1px solid #9fb3ac;border-radius:8px;padding:10px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:50;display:none}
+/* 載入進度、三分鐘示範 */
+.load{padding:18px 0;max-width:420px}
+.load p{font-weight:600}
+.load progress{width:100%;height:12px;accent-color:var(--green);margin:8px 0 4px;display:block}
+#tour{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line);background:var(--green2)}
+#tour[hidden]{display:none}
+#tour b{white-space:nowrap}
+#tour p{flex:1;min-width:0}
+#tour button{white-space:nowrap}
+#tourEnd{border:0;background:none;padding:6px 4px;text-decoration:underline;font-weight:400}
+.mobile-only{display:none}
+@media(max-width:1180px){#matchView{grid-template-columns:260px 320px minmax(0,1fr)}.hero{grid-template-columns:150px 1fr}.hero img,.hero .noimg{width:150px;height:150px}}
+@media(max-width:900px){
+body{display:block;padding-bottom:0}body.touring{padding-bottom:150px}
+header{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}.scope{margin-left:0;width:100%;flex-wrap:nowrap}.scope select{flex:1;min-width:0;max-width:none}#dataDate{display:none}
+nav{width:100%;justify-content:space-between}nav button{padding:7px 9px}
+.view.on{display:block}main,.view{height:auto}.col{overflow:visible}.col+.col{border-left:0;border-top:1px solid var(--line)}
+.charts,.plan{grid-template-columns:1fr}.charts{gap:0}
+.mobile-only{display:block}
+#homeToggle{width:100%;text-align:left;font-weight:400;padding:10px 12px;line-height:1.6}
+#homeToggle b{display:flex;justify-content:space-between}
+.form:not(.open)>:not(#homeToggle){display:none}.form.open #homeToggle{margin-bottom:14px}
+#matchView:not(.detailing) #detail{display:none}
+#matchView.detailing #form,#matchView.detailing #list{display:none}
+#detail{border-top:0!important;padding:0 16px 18px}
+#backBtn{position:sticky;top:0;z-index:4;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:12px 0;margin-bottom:12px;color:var(--green)}
+#waitView,#statView{padding:16px}
+#tour{position:fixed;left:0;right:0;bottom:0;z-index:20;flex-wrap:wrap;gap:6px 12px;border-top:2px solid var(--green);border-bottom:0;padding:10px 14px 14px}
+#tour b{flex:1}#tour p{flex:1 0 100%;order:3}#tourNext{order:4;flex:1;padding:11px}
+.toast{bottom:auto;top:14px;width:max-content;max-width:92vw}
+}
+@media(max-width:520px){
+.hero{grid-template-columns:1fr;gap:10px}.hero img,.hero .noimg{width:100%;height:auto;aspect-ratio:4/3}
+.tags-table td:last-child{display:none}
+.obs{flex-direction:column}.obs input,.obs button{padding:11px 12px}
+.grid{grid-template-columns:1fr 1fr;gap:14px 12px;align-items:start}
+.kpis{display:grid;grid-template-columns:1fr 1fr}.kpis div,.kpis div+div{margin:0;padding:10px 10px 10px 0;border-left:0;font-size:14px}.kpis b{font-size:26px}
+.priority,.priority tbody{display:block}.priority tr:first-child{display:none}
+.priority tr{display:grid;grid-template-columns:56px 1fr auto;gap:0 10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.priority td{border:0;padding:0}
+.priority:not(.notes) td:first-child{grid-row:1/4}.priority:not(.notes) td:nth-child(n+2):nth-child(-n+5){grid-column:2}.priority:not(.notes) td:nth-child(2){font-weight:700}
+.priority:not(.notes) td:nth-child(3)::before{content:'留所 '}.priority:not(.notes) td:nth-child(3)::after{content:' 天'}
+.priority:not(.notes) td:nth-child(5){display:none}.priority:not(.notes) td:last-child{grid-column:3;grid-row:1/4}
+.priority.notes tr:not(:first-child){display:block}.priority.notes td{display:block}.priority.notes td:first-child{font-weight:700}
+.priority img,.priority .noimg{width:56px;height:56px}
+.sheet{padding:18px 16px}.sheet .head{grid-template-columns:84px minmax(0,1fr);gap:12px}.sheet img,.sheet .noimg{width:84px;height:84px}.sheet .date{white-space:nowrap}.sheet .date input,.sheet .date .line{min-width:0;flex:1}
+}
+@media print{body>*{display:none!important}body>dialog[open]{display:block!important;position:static;box-shadow:none;width:100%;max-height:none}dialog::backdrop{background:none}.dlg-actions{display:none}}
 </style>
 </head>
 <body>
-<header><div><h1>ShelterMatch TW<span>收容犬貓媒合工作台</span></h1><b>AI for Pets <span style="display:inline-block">流浪動物福利</span></b></div></header><aside style="max-width:1150px;margin:10px auto;padding:10px 16px;font:15px/1.55 Microsoft JhengHei,sans-serif;background:#edf7f4;color:#163d39;border-left:4px solid #22796e">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。 <a style="color:#145f54;font-weight:bold" href="results.html">查看四種測試結果 ↗</a></aside>
-<main><p>六隻皆為虛構個案。請點選個案，補充行為後按「比對」。</p>
-<nav aria-label="家庭情境"><div><button id="ideal" onclick="applyPreset('ideal')">理想家庭</button><button id="unnetted" onclick="applyPreset('unnetted')">高樓未封窗</button><button id="busy" onclick="applyPreset('busy')">忙碌長獨處</button></div><span>情境示範　／　6 隻虛構犬貓　／　資料只在本機運算</span></nav>
-<div class="grid">
-<aside id="settings"><div class="pair"><h2>家庭條件</h2><small>調整後即時重算</small></div>
-<div class="field">
-        <label class="pair" for="homeAreaPing"><span>室內可用坪數</span><span id="vPing">22 坪</span></label>
-        <input id="homeAreaPing" type="range" min="6" max="50" value="22" />
+<header>
+  <div class="brand"><b>ShelterMatch TW</b><span>收容犬貓媒合工作台</span></div>
+  <nav role="tablist">
+    <button role="tab" data-tab="match" aria-selected="true">面談媒合</button>
+    <button role="tab" data-tab="wait" aria-selected="false">留所最久</button>
+    <button role="tab" data-tab="stat" aria-selected="false">收容概況</button>
+    <button type="button" id="tourBtn">三分鐘示範</button>
+  </nav>
+  <div class="scope">
+    <select id="shelter" aria-label="收容所"></select>
+    <span id="dataDate"></span>
+    <button id="importBtn" type="button">匯入資料</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div id="tour" hidden><b>三分鐘示範</b><p id="tourText"></p><button type="button" class="primary" id="tourNext"></button><button type="button" id="tourEnd">結束</button></div>
+<main>
+  <div class="view on" id="matchView">
+    <aside class="col form" id="form">
+      <button type="button" id="homeToggle" class="mobile-only" aria-expanded="false"><b><span>認養家庭的條件</span><span id="homeState">修改</span></b><span id="homeText"></span></button>
+      <h2>認養家庭的條件</h2>
+      <div class="seg" data-key="species" role="group" aria-label="想認養">
+        <button type="button" data-v="dog">想養狗</button><button type="button" data-v="cat">想養貓</button>
       </div>
-      <div class="field">
-        <label class="pair" for="floorLevel"><span>居住樓層</span><span id="vFloor">5 樓</span></label>
-        <input id="floorLevel" type="range" min="1" max="15" value="5" />
+      <div class="field"><div class="top"><span>住處</span></div>
+        <div class="seg" data-key="rent" role="group" aria-label="住處">
+          <button type="button" data-v="own">自有</button><button type="button" data-v="rentOk">租屋已同意</button><button type="button" data-v="rentNo">租屋未同意</button>
+        </div>
       </div>
-      <div class="field">
-        <label class="pair" for="dailyAloneHours"><span>每日毛孩獨處時數</span><span id="vAlone">6 小時</span></label>
-        <input id="dailyAloneHours" type="range" min="1" max="14" value="6" />
+      <div class="field"><div class="top"><span>樓層</span><span data-out="floor"></span></div><input type="range" data-key="floor" min="1" max="20"></div>
+      <div class="field"><div class="top"><span>一天獨處</span><span data-out="alone"></span></div><input type="range" data-key="alone" min="0" max="14"></div>
+      <div class="field"><div class="top"><span>一天可以散步</span><span data-out="walk"></span></div><input type="range" data-key="walk" min="0" max="120" step="5"></div>
+      <div class="field"><div class="top"><span>每月毛孩預算</span><span data-out="budget"></span></div><input type="range" data-key="budget" min="500" max="8000" step="500"></div>
+      <div class="checks">
+        <label><input type="checkbox" data-key="experienced">養過狗貓</label>
+        <label><input type="checkbox" data-key="net">有防墜紗窗</label>
+        <label><input type="checkbox" data-key="kids">家有幼童</label>
+        <label><input type="checkbox" data-key="dog">家裡有狗</label>
+        <label><input type="checkbox" data-key="cat">家裡有貓</label>
       </div>
-      <div class="field">
-        <label class="pair" for="dailyExerciseMins"><span>每日散步／互動分鐘</span><span id="vWalk">45 分鐘</span></label>
-        <input id="dailyExerciseMins" type="range" min="10" max="120" step="5" value="45" />
-      </div>
-      <div class="field">
-        <label class="pair" for="monthlyBudgetNtd"><span>每月照護與醫療預算</span><span id="vBudget">NT$4,500</span></label>
-        <input id="monthlyBudgetNtd" type="range" min="1200" max="10000" step="300" value="4500" />
-      </div>
-
-      
-<div class="toggles">
-<label><input id="landlordApproved" type="checkbox" checked>自有住宅或房東已同意</label>
-<label><input id="hasWindowNetting" type="checkbox" checked>已裝防墜封窗網</label>
-<label><input id="hasYoungKids" type="checkbox">家有 6 歲以下幼童</label>
-<label><input id="hasOtherPets" type="checkbox">家中已有其他寵物</label>
-</div></aside>
-<section id="results"><div class="pair"><h2>配對結果</h2><strong id="kpiSafe"></strong></div>
-<div id="animalList"></div><p class="small">同級依適配與滯留分排序。點選犬貓看原因。</p></section>
-<section id="detail" aria-label="個案評估">
-<div class="pair"><h2 id="name"></h2><span id="risk"></span></div>
-<p class="small" id="meta"></p><p id="story"></p><div class="stats" id="scores"></div>
-<details><summary>這些分數怎麼來？</summary>家庭條件不符會扣適配分。滯留分反映等待時間與個案特徵。先依風險分組，組內取適配分 72% 加滯留分 28%，權重為示範假設。只看適配分時，兩隻同分就無法區分等待處境。<p id="baseline"></p></details><div id="advice"  role="status"></div>
-<div id="aiBox"><h3>AI 行為比對 <small>／ 離線近鄰模型</small></h3>
-<div class="line"><input type="text" aria-label="行為紀錄" id="note" maxlength="120" placeholder="例如獨處時持續吠叫"><button class="primary" id="infer">比對</button></div>
-<div id="match" class="small" aria-live="polite"></div>
-<button id="guard" onclick="runGuardrailTest()">模擬 AI 建議低風險，驗證降級攔截</button>
-<div id="guardOut" role="status"></div></div>
-<details id="plan"><summary>3-3-3 減壓照護計畫</summary><div id="planText"></div></details>
-</section></div>
-<section class="food"><div><h2>助糧試算</h2><small>示例用量，依所方實際需求調整</small></div>
-<label>捐糧量（公斤）<input type="number" id="kg" min="0.1" step="0.1" value="10"></label>
-<label>每隻每日（克）<input type="number" id="grams" min="1" value="200"></label>
-<label>支援隻數<input type="number" id="count" min="1" value="5"></label><output id="days"></output></section>
-<footer><span>依農業部「動物認領養」欄位設計，虛構情境，實務須由收容人員複核。</span><span>滯留分採 Cox 概念與假設權重，分數不代表機率。</span></footer>
+      <div class="source">收容資料：農業部「動物認領養」開放資料<br><span data-out="source"></span><br>觀察紀錄只存在這台裝置。</div>
+    </aside>
+    <div class="col list" id="list" aria-live="polite"><div class="load"><p id="loadText">載入收容資料和判讀模型</p><progress id="loadBar" max="100" value="0"></progress></div></div>
+    <article class="col detail" id="detail"></article>
+  </div>
+  <div id="waitView" class="view"></div>
+  <div id="statView" class="view"></div>
 </main>
-<script src="src/engine.js"></script>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="src/loader.js"></script>
 <script>
-const SAMPLE_ANIMALS = [
-  {
-    id: 'MOA-KL-218',
-    name: '阿墨（基隆寵物銀行）',
-    species: 'dog',
-    size: 'large',
-    ageYears: 6.5,
-    coatColor: '黑色',
-    shelterName: '基隆市寵物銀行',
-    daysInShelter: 218,
-    shynessLevel: 4,
-    energyLevel: 3,
-    separationAnxiety: 2,
-    specialMedicalCare: false,
-    kidFriendly: true,
-    petFriendly: true,
-    story: '在山區救援入所已 218 天的溫和黑色成犬，起初看到陌生人會縮在角落，但只要坐下來給牠 5 分鐘就會輕靠膝蓋討摸。',
-  },
-  {
-    id: 'MOA-NTP-145',
-    name: '阿花（板橋動物之家）',
-    species: 'cat',
-    size: 'small',
-    ageYears: 8.0,
-    coatColor: '虎斑三花',
-    shelterName: '新北市板橋動物之家',
-    daysInShelter: 145,
-    shynessLevel: 4,
-    energyLevel: 2,
-    separationAnxiety: 1,
-    specialMedicalCare: true,
-    kidFriendly: true,
-    petFriendly: false,
-    story: '原飼主年邁入院後送養的 8 歲熟齡貓，安靜愛曬太陽，有特殊飲食需求，優先安排單貓家庭面談。',
-  },
-  {
-    id: 'MOA-TPE-190',
-    name: '大壯（台北動物之家）',
-    species: 'dog',
-    size: 'large',
-    ageYears: 4.0,
-    coatColor: '深棕虎斑',
-    shelterName: '臺北市動物之家',
-    daysInShelter: 190,
-    shynessLevel: 2,
-    energyLevel: 5,
-    separationAnxiety: 4,
-    specialMedicalCare: false,
-    kidFriendly: false,
-    petFriendly: true,
-    story: '精力充沛的 24 公斤高山米克斯，熱愛登山與長距離快走。曾因前飼主工時過長出現吠叫而被退養，急需高陪伴家庭。',
-  },
-  {
-    id: 'MOA-HC-098',
-    name: '暖暖（新竹動物保護園區）',
-    species: 'dog',
-    size: 'medium',
-    ageYears: 7.5,
-    coatColor: '黑色',
-    shelterName: '新竹市動物保護教育園區',
-    daysInShelter: 98,
-    shynessLevel: 3,
-    energyLevel: 2,
-    separationAnxiety: 2,
-    specialMedicalCare: true,
-    kidFriendly: true,
-    petFriendly: true,
-    story: '個性極穩定的熟齡黑犬，散步不爆衝、定點如廁率高，僅需定期追蹤輕度關節保養，是長輩與首養族的溫柔夥伴。',
-  },
-  {
-    id: 'MOA-TC-062',
-    name: '橘子（台中南屯園區）',
-    species: 'cat',
-    size: 'small',
-    ageYears: 2.0,
-    coatColor: '橘白',
-    shelterName: '臺中市動物之家南屯園區',
-    daysInShelter: 62,
-    shynessLevel: 2,
-    energyLevel: 3,
-    separationAnxiety: 2,
-    specialMedicalCare: false,
-    kidFriendly: true,
-    petFriendly: true,
-    story: '親人愛翻肚的兩歲橘白成貓，好奇心強、會嘗試撥開紗窗，領養家庭務必備妥完整門窗防墜封網。',
-  },
-  {
-    id: 'MOA-TY-012',
-    name: '奶球（桃園動保園區）',
-    species: 'dog',
-    size: 'small',
-    ageYears: 0.5,
-    coatColor: '米白色',
-    shelterName: '桃園市動物保護教育園區',
-    daysInShelter: 12,
-    shynessLevel: 1,
-    energyLevel: 4,
-    separationAnxiety: 3,
-    specialMedicalCare: false,
-    kidFriendly: true,
-    petFriendly: true,
-    story: '入所僅 12 天的米白小型幼犬，看見玩具就會跑來，需要有人陪牠練習安靜休息。',
-  },
-];
-
-function getAdopter() {
-  return {
-    homeAreaPing: Number(document.getElementById('homeAreaPing').value),
-    floorLevel: Number(document.getElementById('floorLevel').value),
-    dailyAloneHours: Number(document.getElementById('dailyAloneHours').value),
-    dailyExerciseMins: Number(document.getElementById('dailyExerciseMins').value),
-    monthlyBudgetNtd: Number(document.getElementById('monthlyBudgetNtd').value),
-    landlordApproved: document.getElementById('landlordApproved').checked,
-    hasWindowNetting: document.getElementById('hasWindowNetting').checked,
-    hasYoungKids: document.getElementById('hasYoungKids').checked,
-    hasOtherPets: document.getElementById('hasOtherPets').checked,
+function start() {
+  'use strict';
+  const S = window.ShelterMatch;
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = n => Number(n).toLocaleString('en-US');
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 沒有 localStorage 時只留在畫面上 */ } },
   };
-}
 
-function applyPreset(mode) {
-  if (mode === 'ideal') {
-    homeAreaPing.value = 28; floorLevel.value = 4; dailyAloneHours.value = 5;
-    dailyExerciseMins.value = 60; monthlyBudgetNtd.value = 5400;
-    landlordApproved.checked = true; hasWindowNetting.checked = true;
-    hasYoungKids.checked = false; hasOtherPets.checked = false;
-  } else if (mode === 'unnetted') {
-    homeAreaPing.value = 18; floorLevel.value = 9; dailyAloneHours.value = 6;
-    dailyExerciseMins.value = 40; monthlyBudgetNtd.value = 4200;
-    landlordApproved.checked = true; hasWindowNetting.checked = false;
-    hasYoungKids.checked = false; hasOtherPets.checked = false;
-  } else {
-    homeAreaPing.value = 10; floorLevel.value = 6; dailyAloneHours.value = 12;
-    dailyExerciseMins.value = 15; monthlyBudgetNtd.value = 2100;
-    landlordApproved.checked = true; hasWindowNetting.checked = true;
-    hasYoungKids.checked = true; hasOtherPets.checked = true;
+  let date = window.ShelterData.date;
+  let animals = S.decode(window.ShelterData);
+  const cache = new Map();
+  const DEFAULT_HOME = { species: 'dog', rent: 'rentOk', floor: 5, net: false, kids: false, dog: false, cat: false, alone: 8, walk: 40, budget: 3000, experienced: false };
+  const firstVisit = store.get('sm-home', null) === null && store.get('sm-obs', null) === null;
+  const state = {
+    tab: 'match',
+    shelter: store.get('sm-shelter', '新北市中和區公立動物之家'),
+    home: { ...DEFAULT_HOME, ...store.get('sm-home', {}) },
+    selected: null,
+    open: {},
+    obs: store.get('sm-obs', {}),
+    settings: { ...S.DEFAULT_SETTINGS },
+    waitShown: 48,
+  };
+
+  const ALWAYS_ASK = ['全家人都同意養嗎？有沒有人會過敏？', '以後搬家、換工作或有小孩，牠要怎麼安排？', '出遠門或生病時，誰可以接手照顧？'];
+
+  // ---------- 共用 ----------
+  const inScope = () => animals.filter(a => state.shelter === 'all' || a.shelterName === state.shelter);
+  const profileOf = a => S.profile(a, state.obs[a.id], cache);
+  const tagNames = prof => [...prof.tags].map(t => S.TAGS[t]);
+  const sexName = a => (a.sex === 'M' ? '公' : a.sex === 'F' ? '母' : '性別未填');
+  const photo = (a, cls = '') => a.photo
+    ? `<img class="${cls}" src="${esc(a.photo)}" alt="${esc(a.title)}的照片" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;noimg ${cls}&quot;>沒有照片</span>'">`
+    : `<span class="noimg ${cls}">沒有照片</span>`;
+  function toast(text) {
+    const t = $('#toast');
+    t.textContent = text;
+    t.style.display = 'block';
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { t.style.display = 'none'; }, 2200);
   }
-  preset=mode;
-  selected=mode==='busy'?SAMPLE_ANIMALS[2].id:mode==='unnetted'?SAMPLE_ANIMALS[1].id:null;
-  render();
-}
+  function fillShelters() {
+    const count = new Map();
+    animals.forEach(a => count.set(a.shelterName, (count.get(a.shelterName) || 0) + 1));
+    const names = [...count.keys()].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    if (state.shelter !== 'all' && !count.has(state.shelter)) state.shelter = 'all';
+    $('#shelter').innerHTML = `<option value="all">全部 ${names.length} 間（${num(animals.length)} 隻）</option>` +
+      names.map(n => `<option value="${esc(n)}">${esc(n)}（${num(count.get(n))}）</option>`).join('');
+    $('#shelter').value = state.shelter;
+    $('#dataDate').textContent = `資料日期 ${date}`;
+    $('[data-out=source]').textContent = `資料日期 ${date}，政府資料開放授權條款第1版`;
+  }
 
-const $ = id => document.getElementById(id);
-const labels = ['可面談','需補強','高風險','紅燈攔截'];
-const notes = {};
-let current, selected, preset;
-const shortName = a => a.name.split('（')[0];
-function food(){
-  const n = ShelterMatch.foodEstimate(+$('kg').value, +$('grams').value, +$('count').value);
-  $('days').textContent = ['kg','grams','count'].every(k => $(k).value && $(k).validity.valid) ? '可支援 ' + n + ' 整天' : '請確認用量與隻數';
-}
-function runGuardrailTest(){
-  const {guard,fit} = current;
-  const test = ShelterMatch.applyAiSafetyGuard(guard.finalLevel,0);
-  $('guardOut').className = 'r'+test.finalLevel;
-  $('guardOut').textContent = (test.downgradeBlocked ? '已阻擋 AI 降級' : '維持原判定') +
-    '　規則 '+fit.ruleFloor+(guard.escalatedByAi?' ／ 已升至 '+guard.finalLevel:'')+' ／ 模擬 AI 0 ／ 最終 '+test.finalLevel+'（'+labels[test.finalLevel]+'）';
-}
-function render(){
-  const a=getAdopter();
-  ['ideal','unnetted','busy'].forEach(k=>$(k).setAttribute('aria-pressed',k===preset));
-  ['vPing','vFloor','vAlone','vWalk','vBudget'].forEach((id,i)=>{
-    $(id).textContent=[a.homeAreaPing+' 坪',a.floorLevel+' 樓',a.dailyAloneHours+' 小時',a.dailyExerciseMins+' 分鐘','NT$'+a.monthlyBudgetNtd.toLocaleString('en-US')][i];
+  // 全台 8,783 隻要讀一陣子：慢的裝置先顯示讀到第幾隻
+  function prepare(box, done) {
+    const list = inScope().filter(a => !cache.has(a.id));
+    const job = prepare.job = (prepare.job || 0) + 1;
+    let i = 0;
+    const run = ms => { const t = performance.now(); while (i < list.length && performance.now() - t < ms) profileOf(list[i++]); return i >= list.length; };
+    if (run(250)) { done(); return; }
+    box.innerHTML = '<div class="load"><p></p><progress max="100" value="0"></progress></div>';
+    const tick = () => {
+      if (job !== prepare.job) return;
+      const end = run(60);
+      $('.load p', box).textContent = `AI 讀備註中 ${num(i)}／${num(list.length)} 隻`;
+      $('.load progress', box).value = 100 * i / list.length;
+      if (end) done(); else setTimeout(tick, 0);
+    };
+    setTimeout(tick, 0);
+  }
+  // 閒著的時候先把其他收容所讀好
+  function warm() {
+    const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 60));
+    let i = 0;
+    const step = d => { while (i < animals.length && d.timeRemaining() > 3) { const a = animals[i++]; if (!cache.has(a.id)) profileOf(a); } if (i < animals.length) idle(step); };
+    idle(step);
+  }
+
+  // ---------- 面談媒合 ----------
+  function renderForm() {
+    const h = state.home;
+    $$('#form .seg').forEach(seg => $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === h[seg.dataset.key])));
+    $$('#form input[data-key]').forEach(input => {
+      if (input.type === 'checkbox') input.checked = h[input.dataset.key];
+      else input.value = h[input.dataset.key];
+    });
+    $('[data-out=floor]').textContent = h.floor + ' 樓';
+    $('[data-out=alone]').textContent = h.alone + ' 小時';
+    $('[data-out=walk]').textContent = h.walk + ' 分鐘';
+    $('[data-out=budget]').textContent = 'NT$' + num(h.budget);
+    $('#homeText').textContent = homeSummary();
+  }
+
+  function ranked() {
+    const list = inScope().filter(a => a.species === state.home.species);
+    return S.rank(list, state.home, state.obs, state.settings, cache);
+  }
+
+  function renderList() {
+    const groups = ranked();
+    const all = S.GROUPS.flatMap(([k]) => groups[k]);
+    if (!all.some(e => e.animal.id === state.selected)) state.selected = all[0]?.animal.id ?? null;
+    const html = S.GROUPS.map(([key, label]) => {
+      const list = groups[key];
+      if (!list.length) return '';
+      const limit = state.open[key] ? list.length : key === 'ready' ? 8 : 3;
+      let shown = list.slice(0, limit);
+      const sel = list.find(e => e.animal.id === state.selected);
+      if (sel && !shown.includes(sel)) shown = [...shown, sel];
+      return `<div class="group ${key}"><h3><span>${label}</span><span>${num(list.length)} 隻</span></h3>` +
+        shown.map(({ animal: a, prof, result }) => `<button type="button" class="item" data-id="${a.id}" aria-current="${a.id === state.selected}">
+          ${photo(a)}<span><strong>${esc(a.title)}</strong><span class="tags">${esc(tagNames(prof).slice(0, 3).join('、') || (result.group === 'unknown' ? '沒有個性紀錄' : ''))}</span></span>
+          <span class="days">留所<b>${a.days === null ? '—' : num(a.days) + ' 天'}</b></span></button>`).join('') +
+        (list.length > limit ? `<button type="button" class="more" data-more="${key}">看全部 ${num(list.length)} 隻</button>` : '') + '</div>';
+    }).join('');
+    $('#list').innerHTML = `<h2>${state.home.species === 'dog' ? '狗' : '貓'}的配對結果</h2>` + (html || '<p>這間收容所目前沒有資料。</p>');
+  }
+
+  function highlight(text, evidence) {
+    const marks = new Set(Object.values(evidence).filter(Boolean));
+    return S.segments(text).map(seg => (marks.has(seg) ? `<mark>${esc(seg)}</mark>` : esc(seg))).join('');
+  }
+
+  function animalOf(id) { return animals.find(a => a.id === id); }
+
+  function renderDetail() {
+    const a = animalOf(state.selected);
+    const box = $('#detail');
+    if (!a) { box.innerHTML = '<p>請從清單選一隻。</p>'; return; }
+    const prof = profileOf(a);
+    const res = S.match(a, prof, state.home, state.settings);
+    const label = Object.fromEntries(S.GROUPS)[res.group];
+    const obs = state.obs[a.id] || [];
+    const rows = [...prof.tags].map(t => {
+      const fromObs = obs.some(o => S.analyze(o.text).tags.includes(t));
+      const ev = prof.evidence[t];
+      return `<tr><td>${esc(S.TAGS[t])}</td><td>${ev ? `「${esc(ev)}」` : '整段紀錄'}</td><td>${fromObs ? '志工觀察' : '收容備註'}</td></tr>`;
+    }).join('');
+    const concerns = [
+      ...(res.closed ? [`<li class="block">${esc(res.closed)}</li>`] : []),
+      ...res.blocks.map(t => `<li class="block">${esc(t)}</li>`),
+      ...(res.group === 'expert' ? res.expert.map(t => `<li class="expert">${esc(t)}</li>`) : []),
+      ...res.checks.map(c => `<li>${esc(c.text)}</li>`),
+    ];
+    if (res.group === 'unknown') concerns.unshift('<li class="expert">還沒有個性紀錄：見面時請志工陪同，把看到的寫在上面的觀察欄。</li>');
+    const questions = [...res.checks.map(c => c.question), ...res.ask, ...ALWAYS_ASK];
+    const plan = S.plan(a, prof);
+    box.innerHTML = `<button type="button" id="backBtn" class="mobile-only">← 回名單</button>
+      <div class="hero">${photo(a)}<div>
+        <span class="badge ${res.group}">${label}</span>
+        <h2>${esc(a.title)}</h2>
+        <p class="meta">${esc(S.describe(a).replace(/，/g, '　'))}${a.name ? '　收容編號 ' + esc(a.subid) : ''}</p>
+        <p class="meta">${esc(a.shelterName)}　${esc(a.tel)}</p>
+        <p class="wait">${esc(a.created)} 入所建檔，留所 <b>${a.days === null ? '—' : num(a.days)}</b> 天</p><p class="meta">${esc(date)} 的公開資料，之後可能已被認養，見面前先打電話確認。</p>${S.benefit(a) ? `<p class="meta">${esc(S.benefit(a))}</p>` : ''}
+        ${res.group === 'closed' ? '' : '<div class="actions"><button type="button" class="primary" id="sheetBtn">做面談單</button><button type="button" id="introBtn">寫認養介紹</button></div>'}
+      </div></div>
+      <section><h3>收容備註</h3><p class="remark">${a.remark ? highlight(a.remark, prof.remarkEvidence) : '這筆收容資料沒有備註。'}</p></section>
+      <section><h3>AI 讀到的個性</h3>${rows ? `<table class="tags-table">${rows}</table>` : '<p>備註裡沒有寫到個性。</p>'}
+        <div class="obs"><input id="obsText" maxlength="120" placeholder="寫下今天看到的，例如：牽出去很穩，看到陌生人有點躲" aria-label="今天的觀察"><button type="button" id="obsBtn" class="primary">加入觀察</button></div>
+        ${obs.length ? `<div class="obs-list">${obs.map((o, i) => `<div><span>${esc(o.date)}</span><span>${highlight(o.text, S.analyze(o.text).evidence)}</span><button type="button" data-del="${i}">刪除</button></div>`).join('')}</div>` : ''}
+      </section>
+      <section><h3>${{ blocked: '目前不適合的原因', closed: '現在不能辦認養的原因' }[res.group] || '這個家要注意的事'}</h3>
+        ${concerns.length ? `<ul class="plain">${concerns.join('')}</ul>` : '<p>家庭條件和紀錄沒有衝突。</p>'}
+        ${res.good.length ? `<p style="margin-top:8px"><b>合得來的地方：</b>${esc(res.good.join('、'))}</p>` : ''}
+        <p class="advice-note">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。</p>
+      </section>
+      <section><h3>面談時要問</h3><ul class="plain">${questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul></section>
+      <section><h3>回家後的安排</h3><div class="plan">${plan.map(([when, items]) => `<div><h4>${when}</h4><ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>`;
+  }
+
+  function addObservation() {
+    const input = $('#obsText');
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    const list = state.obs[state.selected] || [];
+    const now = new Date();
+    list.push({ date: `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`, text });
+    state.obs[state.selected] = list;
+    store.set('sm-obs', state.obs);
+    const top = $('#detail').scrollTop;
+    renderList();
+    renderDetail();
+    $('#detail').scrollTop = top;
+    const found = S.analyze(text).tags.map(t => S.TAGS[t]);
+    toast(found.length ? `AI 讀到：${found.join('、')}` : '已存檔，這句沒有讀到個性線索');
+  }
+
+  // ---------- 面談單與認養介紹 ----------
+  function homeSummary() {
+    const h = state.home;
+    return [`${h.species === 'dog' ? '想養狗' : '想養貓'}`, { own: '自有住宅', rentOk: '租屋（房東同意）', rentNo: '租屋（房東未同意）' }[h.rent], `${h.floor} 樓${h.net ? '、有防墜紗窗' : ''}`,
+      `一天獨處 ${h.alone} 小時`, `可散步 ${h.walk} 分鐘`, `每月預算 NT$${num(h.budget)}`, h.experienced ? '養過狗貓' : '第一次養',
+      h.kids ? '家有幼童' : '', h.dog ? '家裡有狗' : '', h.cat ? '家裡有貓' : ''].filter(Boolean).join('　');
+  }
+
+  function openSheet() {
+    const a = animalOf(state.selected);
+    const prof = profileOf(a);
+    const res = S.match(a, prof, state.home, state.settings);
+    const questions = [...res.checks.map(c => c.question), ...res.ask, ...ALWAYS_ASK];
+    const notes = [a.remark, ...(state.obs[a.id] || []).map(o => `${o.date} ${o.text}`)].filter(Boolean);
+    $('#dlg').innerHTML = `<div class="sheet">
+      <h2>認養面談單</h2>
+      <div class="head">${photo(a)}<div>
+        <p><b>${esc(a.title)}</b>　${esc(S.describe(a).replace(/，/g, '　'))}　收容編號 ${esc(a.subid)}</p>
+        <p>${esc(a.shelterName)}　${esc(a.address)}　<span style="white-space:nowrap">${esc(a.tel)}</span></p>
+        <p>AI 讀到：${esc(tagNames(prof).join('、') || '尚無個性紀錄')}</p>
+        <label class="date">見面日期 <input type="date" id="meetDate"></label>
+        <label class="date">認養人 <span class="line" style="width:220px"></span></label>
+      </div></div>
+      <h3>家庭條件</h3><p>${esc(homeSummary())}</p>
+      <h3>紀錄</h3>${notes.map(n => `<p>${esc(n)}</p>`).join('') || '<p>沒有備註。</p>'}
+      <h3>面談時要問</h3><ol>${questions.map(q => `<li>${esc(q)}<span class="line"></span></li>`).join('')}</ol>
+      <h3>認養人資格</h3><ul class="proc">
+        <li>滿 18 歲，已核對身分證明文件</li>
+        <li>沒有動物保護法第 33 條之 1 的情形（棄養、送交不擬續養、虐待等）</li>
+        <li>已完成飼主責任及動物飼養管理教育</li>
+        <li>評估能提供飲食、環境、醫療等照顧</li>
+      </ul>
+      <h3>交付前完成</h3><ul class="proc">
+        <li>寵物登記、植入晶片（犬貓都要，貓自 115 年 1 月 1 日起）</li>
+        <li>絕育：${{ T: '已完成', F: '未絕育，交付前完成', N: '資料未填，請獸醫師確認' }[a.sterile] || '資料未填，請獸醫師確認'}</li>
+        <li>獸醫師認定暫不適合晶片或絕育，補辦期限<span class="line short"></span></li>
+        <li>說明健康與行為評估紀錄、狂犬病預防注射紀錄</li>
+        <li>想先相處：簽代養契約，最多 30 日</li>
+      </ul><p class="law">依動物保護法第 5、19、33 條之 1，《公立動物收容處所管理規則》第 10、15、17 條</p>
+      <h3>回家後的安排</h3>${S.plan(a, prof).map(([when, items]) => `<p><b>${when}</b>　${esc(items.join('；'))}</p>`).join('')}
+      <h3>認養後追蹤</h3><p><label class="date">交付日期 <input type="date" id="handover"></label> <span id="follow">填日期後排出第 7、30、90、180 天，可依各所認養契約調整。</span></p>
+      <p class="advice-note">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。</p>
+    </div><div class="dlg-actions"><button type="button" data-close>關閉</button><button type="button" class="primary" id="printBtn" autofocus>列印</button></div>`;
+    $('#handover').addEventListener('input', e => { $('#follow').textContent = S.followUps(e.target.value).map(f => `第 ${f.day} 天 ${f.date}`).join('　'); });
+    $('#dlg').showModal();
+    $('#dlg').scrollTop = 0;
+  }
+
+  function openIntro() {
+    const a = animalOf(state.selected);
+    const text = S.intro(a, profileOf(a));
+    $('#dlg').innerHTML = `<div class="sheet"><h2>認養介紹</h2><p style="margin:6px 0 10px">可以直接貼到收容所粉絲專頁或送養社團。</p><textarea id="introText" rows="5">${esc(text)}</textarea></div>
+      <div class="dlg-actions"><button type="button" data-close>關閉</button><button type="button" class="primary" id="copyBtn">複製文字</button></div>`;
+    $('#dlg').showModal();
+  }
+
+  // ---------- 留所最久 ----------
+  function renderWait() {
+    const list = inScope().filter(a => a.days !== null).sort((a, b) => b.days - a.days);
+    const shown = list.slice(0, state.waitShown);
+    $('#waitView').innerHTML = `<div class="wait-head"><h2>留所最久的 ${num(Math.min(state.waitShown, list.length))} 隻</h2><p>點照片可以直接做面談。</p></div>
+      <div class="grid">${shown.map(a => {
+        const p = profileOf(a);
+        return `<button type="button" class="tile" data-id="${a.id}">${photo(a)}<span class="d">${num(a.days)} <small>天</small></span>
+          <span class="n">${esc(a.title)}　${a.species === 'dog' ? '狗' : '貓'}・${sexName(a)}</span><span class="t">${esc(tagNames(p).join('、') || '還沒有個性紀錄')}</span></button>`;
+      }).join('')}</div>${list.length > shown.length ? '<p style="text-align:center;margin-top:16px"><button type="button" id="waitMore">再看 48 隻</button></p>' : ''}`;
+  }
+
+  // ---------- 收容概況 ----------
+  const median = xs => { const s = [...xs].sort((a, b) => a - b); const n = s.length; return n ? Math.round((s[(n - 1) >> 1] + s[n >> 1]) / 2) : 0; };
+  const pct = (a, b) => (b ? Math.round(1000 * a / b) / 10 : 0);
+  function bars(rows, max, alt) {
+    return `<div class="bars">${rows.map(([label, v, text]) => `<span>${esc(label)}</span><span><i class="${alt && alt(label) ? 'alt' : ''}" style="width:${max ? Math.max(1, 100 * v / max) : 0}%"></i></span><span>${esc(text)}</span>`).join('')}</div>`;
+  }
+  function renderStat() {
+    const list = inScope();
+    const dated = list.filter(a => a.days !== null);
+    const withTrait = list.filter(a => profileOf(a).hasBehaviour).length;
+    const overYear = dated.filter(a => a.days > 365).length;
+    const buckets = [['3 個月內', 0, 90], ['3 到 6 個月', 91, 180], ['半年到 1 年', 181, 365], ['1 到 3 年', 366, 1095], ['超過 3 年', 1096, 1e9]]
+      .map(([l, lo, hi]) => [l, dated.filter(a => a.days >= lo && a.days <= hi).length]);
+    const dogs = dated.filter(a => a.species === 'dog');
+    const black = dogs.filter(a => a.colour === '黑色').map(a => a.days);
+    const other = dogs.filter(a => a.colour !== '黑色').map(a => a.days);
+    const tagCount = {};
+    list.forEach(a => profileOf(a).tags.forEach(t => { tagCount[t] = (tagCount[t] || 0) + 1; }));
+    const tags = Object.entries(tagCount).sort((a, b) => b[1] - a[1]);
+    const shut = list.filter(a => S.status(a).closed), stale = list.filter(a => S.status(a).stale);
+    const need = dated.filter(a => !S.status(a).closed && !profileOf(a).hasBehaviour).sort((a, b) => b.days - a.days).slice(0, 8);
+    $('#statView').innerHTML = `<h2>${state.shelter === 'all' ? '全台公立收容所' : esc(state.shelter)}　開放資料裡的犬貓</h2>
+      <div class="kpis">
+        <div><b>${num(list.length)}</b>隻，開放資料標示開放認養</div>
+        <div><b>${num(median(dated.map(a => a.days)))}</b>天，留所天數中位數</div>
+        <div><b>${pct(overYear, dated.length)}%</b>留所超過 1 年</div>
+        <div><b>${pct(withTrait, list.length)}%</b>紀錄寫到個性（${num(withTrait)} 隻）</div>
+      </div>
+      <div class="charts">
+        <section><h3>留所天數分布</h3>${bars(buckets.map(([l, v]) => [l, v, num(v) + ' 隻']), Math.max(...buckets.map(b => b[1])), l => l === '超過 3 年')}
+          <h3 style="margin:18px 0 6px">黑色犬和其他毛色的留所天數（中位數）</h3>${bars([['黑色犬', median(black), num(median(black)) + ' 天'], ['其他毛色', median(other), num(median(other)) + ' 天']], Math.max(median(black), median(other)), l => l === '黑色犬')}</section>
+        <section><h3>AI 從紀錄讀到的個性</h3>${tags.length ? bars(tags.map(([t, v]) => [S.TAGS[t], v, num(v) + ' 隻']), tags[0][1]) : '<p>還沒有紀錄。</p>'}</section>
+      </div>
+      <section><h3>優先補個性紀錄的 ${need.length} 隻（留所最久）</h3><table class="priority" style="width:100%"><tr><th></th><th>收容編號</th><th>留所天數</th><th>毛色・性別</th><th>現有備註</th><th></th></tr>
+        ${need.map(a => `<tr><td>${photo(a)}</td><td>${esc(a.title)}</td><td>${num(a.days)}</td><td>${esc(a.colour)}・${sexName(a)}</td><td>${esc(a.remark.slice(0, 40) || '（空白）')}</td><td><button type="button" data-id="${a.id}">去記錄</button></td></tr>`).join('')}</table>
+        </section><section><h3>備註要更新或還不能認養的 ${num(new Set([...shut, ...stale]).size)} 筆</h3>${shut.length + stale.length ? `<table class="priority notes" style="width:100%"><tr><th>收容編號</th><th>現有備註</th><th>系統讀到</th></tr>${[...new Set([...stale, ...shut])].slice(0, 12).map(a => `<tr><td>${esc(a.title)}</td><td>${esc(a.remark.slice(0, 44) || '（空白）')}</td><td>${esc(S.status(a).stale || S.status(a).closed)}</td></tr>`).join('')}</table>` : '<p>沒有。</p>'}
+        <p style="margin-top:10px"><button type="button" id="exportBtn">匯出觀察紀錄 CSV</button></p></section>`;
+  }
+
+  function exportCsv() {
+    const rows = [['收容編號', '動物流水號', '收容所', '日期', '觀察', 'AI 標籤']];
+    Object.entries(state.obs).forEach(([id, list]) => {
+      const a = animalOf(Number(id));
+      list.forEach(o => rows.push([a?.subid || '', id, a?.shelterName || '', o.date, o.text, S.analyze(o.text).tags.map(t => S.TAGS[t]).join('、')]));
+    });
+    const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    link.download = '觀察紀錄.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  // ---------- 三分鐘示範 ----------
+  const DEMO = { id: 35605, shelter: '新北市中和區公立動物之家', text: '走得很穩，看到人會搖尾巴，跟隔壁的狗處得好' };
+  const TOUR = [
+    ['從一隻備註空白的狗開始，牠等了四千多天。', '打開這隻狗', () => {
+      delete state.obs[DEMO.id];
+      state.home = { ...DEFAULT_HOME };
+      state.shelter = DEMO.shelter;
+      $('#shelter').value = state.shelter;
+      state.open = {};
+      select(DEMO.id);
+      const item = $(`.item[data-id="${DEMO.id}"]`);
+      if (item && !phone()) item.scrollIntoView({ block: 'center' });
+    }],
+    ['牠在「還沒有個性紀錄」那一組。志工散步回來，寫一句今天的樣子。', '帶入一句觀察', () => {
+      const input = $('#obsText');
+      input.value = DEMO.text;
+      input.scrollIntoView({ block: 'center' });
+    }],
+    ['句子寫好了，讓 AI 讀讀看。', '加入觀察', () => {
+      addObservation();
+      if (phone()) scrollTo(0, $('#detail .badge').getBoundingClientRect().top + scrollY - 60); else $('#detail').scrollTop = 0;
+      const item = $(`.item[data-id="${DEMO.id}"]`);
+      if (item && !phone()) item.scrollIntoView({ block: 'center' });
+    }],
+    ['AI 標出三種個性，牠換到「可以約見面」。家庭來訪時，面談單直接印。', '做面談單', () => openSheet()],
+    ['面談單看完關掉，再看全台：等了多久、哪些備註過期、哪些現在不能辦。', '看全台概況', () => {
+      if ($('#dlg').open) $('#dlg').close();
+      state.shelter = 'all';
+      $('#shelter').value = 'all';
+      state.tab = 'stat';
+      openDetail(false);
+      render();
+      scrollTo(0, 0);
+    }],
+    ['一半以上等超過一年，寫到個性的只有 4%。回到面談媒合，改家庭條件，名單會馬上重排。', '自己試試看', () => endTour()],
+  ];
+  let tourStep = 0;
+  function showTour() {
+    $('#tour').hidden = false;
+    document.body.classList.add('touring');
+    $('#tourText').textContent = `${tourStep + 1}／${TOUR.length}　${TOUR[tourStep][0]}`;
+    $('#tourNext').textContent = TOUR[tourStep][1];
+  }
+  function startTour() { tourStep = 0; showTour(); }
+  function endTour() {
+    $('#tour').hidden = true;
+    document.body.classList.remove('touring');
+    // 示範寫的那一句不留在紀錄裡
+    state.obs[DEMO.id] = (state.obs[DEMO.id] || []).filter(o => o.text !== DEMO.text);
+    if (!state.obs[DEMO.id].length) delete state.obs[DEMO.id];
+    store.set('sm-obs', state.obs);
+    store.set('sm-home', state.home);
+    if (state.shelter === 'all') { state.shelter = DEMO.shelter; $('#shelter').value = state.shelter; state.selected = null; }
+    state.tab = 'match';
+    openDetail(false);
+    render();
+  }
+  $('#tourNext').addEventListener('click', () => {
+    const run = TOUR[tourStep][2];
+    if (tourStep < TOUR.length - 1) { tourStep += 1; showTour(); }
+    run();
   });
-  const ranked = ShelterMatch.rankShelterAnimals(SAMPLE_ANIMALS,a,notes);
-  current=ranked.find(r=>r.animal.id===selected)||ranked[0];
-  selected=current.animal.id;
-  $('kpiSafe').textContent = ranked.filter(r=>r.guard.finalLevel===0).length+' / 6 可面談';
-  $('animalList').innerHTML = ranked.map(({animal,guard,hazard},i)=>
-    `<button class="pet" data-id="${animal.id}" aria-pressed="${selected===animal.id}">
-    <span>${shortName(animal)}　${animal.species==='cat'?'貓':'犬'}</span><span class="status r${guard.finalLevel}">${(guard.review?'待專業複核，暫停面談與排序':labels[guard.finalLevel])}</span>
-    <small>入所 ${animal.daysInShelter} 天</small><small class="num">滯留分 ${hazard.hazardScore}</small></button>`).join('');
-  const {animal,fit,hazard,plan,guard,match,fairRankScore}=current;
-  $('name').textContent=shortName(animal)+'　'+animal.ageYears+' 歲';
-  $('risk').textContent=(guard.review?'待專業複核，暫停面談與排序':labels[guard.finalLevel]);
-  $('risk').className='r'+guard.finalLevel;
-  $('meta').textContent=animal.shelterName+'　'+animal.coatColor+({large:'大型',medium:'中型',small:'小型'})[animal.size]+(animal.species==='dog'?'犬':'貓')+'　入所 '+animal.daysInShelter+' 天';
-  $('story').textContent=animal.story;
-  $('scores').innerHTML=[['家庭適配度',guard.review?'暫停':fit.fitScore],['滯留分',hazard.hazardScore],['排序分',guard.finalLevel===3?'暫停':fairRankScore]].map(([label,v])=>`<div>${label}<b>${v}</b><i><em style="width:${Number(v)||0}%"></em></i></div>`).join('');
-  $('baseline').textContent=guard.finalLevel===3?'複核前不提供排名。':'只看家庭 '+fit.fitScore+' 分，加入滯留因素後為 '+fairRankScore+' 分。';
-  $('advice').className='notice r'+guard.finalLevel;
-  $('advice').textContent=guard.review?'待專業複核，暫停面談與排序。請由收容人員確認行為紀錄。':[...fit.blockers,...fit.warnings,guard.escalatedByAi?'請先由志工複核行為紀錄。':''].filter(Boolean).join(' ') || fit.strengths.slice(0,2).join('，')+'。';
-  $('planText').innerHTML=Object.values(plan).map(t=>'<p>'+t.replace(animal.name,shortName(animal))+'</p>').join('');
-  $('plan').open=false;
-  $('plan').hidden=guard.finalLevel>=2;
-  $('note').value=notes[selected]||'';
-  $('match').textContent=match?.safety?'高風險行為｜'+match.prompt:guard.review?'缺少明確紀錄或需要人工判讀。':match ? '近鄰「'+match.sample+'」　相似度 '+Math.round(100*match.similarity)+'%　建議 '+match.level+' 級。'+match.prompt :
-    notes[selected]?'無可靠比對，請由志工確認。':'可補充行為紀錄。最終等級取規則與 AI 的較高值。';
-  $('guardOut').textContent='';
-}
-$('note').oninput=()=>{const pos=$('note').selectionStart;notes[selected]=$('note').value;render();$('note').setSelectionRange(pos,pos)};
-$('infer').onclick=()=>{notes[selected]=$('note').value.trim();render()};
-$('note').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('infer').click()};
-$('animalList').onclick=e=>{
-  const el=e.target.closest('button');
-  if(!el)return;
-  selected=el.dataset.id;
+  $('#tourEnd').addEventListener('click', endTour);
+
+  // ---------- 事件 ----------
+  function render() {
+    $$('nav button[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
+    $('#matchView').classList.toggle('on', state.tab === 'match');
+    $('#waitView').classList.toggle('on', state.tab === 'wait');
+    $('#statView').classList.toggle('on', state.tab === 'stat');
+    if (state.tab === 'match') { renderForm(); prepare($('#list'), () => { renderList(); renderDetail(); }); }
+    else if (state.tab === 'wait') renderWait();
+    else prepare($('#statView'), renderStat);
+  }
+  function setHome(key, value) {
+    state.home[key] = value;
+    state.open = {};
+    store.set('sm-home', state.home);
+    renderForm();
+    renderList();
+    renderDetail();
+  }
+  const phone = () => innerWidth <= 900;
+  function openDetail(on) {
+    const was = $('#matchView').classList.contains('detailing');
+    $('#matchView').classList.toggle('detailing', on);
+    if (!phone() || on === was) return;
+    if (on) { openDetail.y = scrollY; history.pushState({ detail: true }, ''); scrollTo(0, 0); } else scrollTo(0, openDetail.y || 0);
+  }
+  function select(id) {
+    state.selected = id;
+    state.tab = 'match';
+    const a = animalOf(id);
+    if (a && a.species !== state.home.species) state.home.species = a.species;
+    render();
+    $('#detail').scrollTop = 0;
+    openDetail(true);
+    if (phone()) scrollTo(0, 0);
+  }
+
+  $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'tourBtn') { startTour(); return; } state.tab = b.dataset.tab; openDetail(false); render(); });
+  addEventListener('popstate', () => { if ($('#dlg').open) $('#dlg').close(); openDetail(false); });
+  $('#shelter').addEventListener('change', e => { state.shelter = e.target.value; store.set('sm-shelter', state.shelter); state.selected = null; state.open = {}; state.waitShown = 48; render(); });
+  $('#homeToggle').addEventListener('click', () => {
+    const on = $('#form').classList.toggle('open');
+    $('#homeToggle').setAttribute('aria-expanded', on);
+    $('#homeState').textContent = on ? '收起' : '修改';
+  });
+  $('#form').addEventListener('click', e => { const b = e.target.closest('.seg button'); if (b) setHome(b.parentElement.dataset.key, b.dataset.v); });
+  $('#form').addEventListener('input', e => {
+    const input = e.target.closest('input[data-key]');
+    if (input) setHome(input.dataset.key, input.type === 'checkbox' ? input.checked : Number(input.value));
+  });
+  $('#list').addEventListener('click', e => {
+    const more = e.target.closest('[data-more]');
+    if (more) { state.open[more.dataset.more] = true; renderList(); return; }
+    const item = e.target.closest('.item');
+    if (item) { state.selected = Number(item.dataset.id); renderList(); renderDetail(); $('#detail').scrollTop = 0; openDetail(true); }
+  });
+  $('#detail').addEventListener('click', e => {
+    if (e.target.id === 'backBtn') { if (history.state && history.state.detail) history.back(); else openDetail(false); }
+    else if (e.target.id === 'obsBtn') addObservation();
+    else if (e.target.id === 'sheetBtn') openSheet();
+    else if (e.target.id === 'introBtn') openIntro();
+    else if (e.target.dataset.del !== undefined) {
+      state.obs[state.selected].splice(Number(e.target.dataset.del), 1);
+      if (!state.obs[state.selected].length) delete state.obs[state.selected];
+      store.set('sm-obs', state.obs);
+      renderList(); renderDetail();
+    }
+  });
+  $('#detail').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'obsText' && !e.isComposing) addObservation(); });
+  $('#waitView').addEventListener('click', e => {
+    if (e.target.id === 'waitMore') { state.waitShown += 48; renderWait(); return; }
+    const t = e.target.closest('.tile');
+    if (t) select(Number(t.dataset.id));
+  });
+  $('#statView').addEventListener('click', e => {
+    if (e.target.id === 'exportBtn') exportCsv();
+    else if (e.target.dataset.id) select(Number(e.target.dataset.id));
+  });
+  $('#dlg').addEventListener('click', async e => {
+    if (e.target.hasAttribute('data-close') || e.target === $('#dlg')) $('#dlg').close();
+    else if (e.target.id === 'printBtn') window.print();
+    else if (e.target.id === 'copyBtn') {
+      const text = $('#introText').value;
+      try { await navigator.clipboard.writeText(text); } catch { $('#introText').select(); document.execCommand('copy'); }
+      toast('已複製認養介紹');
+    }
+  });
+  $('#importBtn').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const records = JSON.parse((await file.text()).replace(/^﻿/, ''));
+      const latest = records.map(r => String(r.animal_update || r.cDate || '')).sort().pop() || date;
+      const next = S.normalizeMoa(records, latest);
+      if (!next.length) throw new Error('沒有犬貓資料');
+      animals = next; date = latest; cache.clear(); state.selected = null;
+      fillShelters(); render();
+      toast(`已匯入 ${num(next.length)} 筆`);
+    } catch (err) {
+      toast('讀不到這個檔案：請用農業部「動物認領養」下載的 JSON');
+    }
+    e.target.value = '';
+  });
+
+  fillShelters();
   render();
-  if(innerWidth<=700)$('detail').scrollIntoView();
-  else document.querySelector('.pet[aria-pressed=true]').focus({preventScroll:true});
-};
-$('settings').oninput=()=>{preset='';render()};
-document.querySelector('.food').oninput=food;
-applyPreset('ideal');food();
-</script></body></html>
+  window.ShelterApp = { state, select, render };
+  if (firstVisit) startTour();
+  warm();
+}
+const PARTS = [['src/model.js', 708574], ['src/data.js', 917729], ['src/engine.js', 21080]];
+loadParts(PARTS, n => {
+  document.getElementById('loadBar').value = n;
+  document.getElementById('loadText').textContent = n < 100 ? `載入收容資料和判讀模型 ${n}%` : '整理名單';
+}).then(() => new Promise(done => (location.protocol === 'file:' ? done() : setTimeout(done, 30)))).then(start, () => {
+  document.getElementById('list').innerHTML = '<div class="load"><p>網路中斷，資料沒有載完。</p><p style="margin-top:10px"><button type="button" onclick="location.reload()">再載一次</button></p></div>';
+});
+</script>
+</body>
+</html>
